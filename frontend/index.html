@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickBite — Food Ordering</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🍔 QuickBite</div>
+    <div class="tagline">Fresh food. Fast delivery.</div>
+    <button id="cart-toggle" class="cart-button">🛒 Cart <span id="cart-count">0</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">GOOD FOOD, GOOD MOOD</p>
+        <h1>Your favourite food,<br><span>delivered with love.</span></h1>
+        <p>Explore local favourites and order something delicious.</p>
+      </div>
+      <div class="hero-art">🍕</div>
+    </section>
+    <section class="section-heading">
+      <div><p class="eyebrow">HANDPICKED FOR YOU</p><h2>Popular restaurants</h2></div>
+      <span id="status" class="status">Connecting to services…</span>
+    </section>
+    <section id="restaurants" class="restaurant-grid"></section>
+    <section class="menu-section">
+      <div class="section-heading"><div><p class="eyebrow">MADE FRESH</p><h2 id="menu-title">Explore the menu</h2></div></div>
+      <section id="menu" class="menu-grid"><p class="muted">Choose a restaurant to view its menu.</p></section>
+    </section>
+  </main>
+  <aside id="cart-panel" class="cart-panel">
+    <div class="cart-head"><h2>Your cart</h2><button id="close-cart" class="close">×</button></div>
+    <div id="cart-items"></div>
+    <div class="cart-total"><span>Total</span><strong id="cart-total">₹0</strong></div>
+    <label for="customer-name">Your name</label>
+    <input id="customer-name" placeholder="Enter your name">
+    <button id="checkout" class="primary full">Place order</button>
+    <p id="checkout-message" class="message"></p>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+  <footer>QuickBite · Microservices food ordering demo</footer>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+services:
+  restaurant-service:
+    build: ./services/restaurant-service
+    ports: ["3001:3001"]
+  order-service:
+    build: ./services/order-service
+    ports: ["3002:3002"]
+  payment-service:
+    build: ./services/payment-service
+    ports: ["3003:3003"]
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports: ["3000:3000"]
+    environment:
+      DOCKER: '1'
+      RESTAURANT_URL: http://restaurant-service:3001
+      ORDER_URL: http://order-service:3002
+      PAYMENT_URL: http://payment-service:3003
+    depends_on:
+      - restaurant-service
+      - order-service
+      - payment-service
